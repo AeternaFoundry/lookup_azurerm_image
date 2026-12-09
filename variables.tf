@@ -7,6 +7,8 @@ Optional:
     - name
     - name_regex
     - sort_descending
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
@@ -14,6 +16,9 @@ EOT
     name                = optional(string)
     name_regex          = optional(string)
     sort_descending     = optional(bool)
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([

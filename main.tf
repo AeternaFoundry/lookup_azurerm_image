@@ -5,5 +5,12 @@ data "azurerm_image" "image_lookup" {
   name                = each.value.name
   name_regex          = each.value.name_regex
   sort_descending     = each.value.sort_descending
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      read = timeouts.value.read
+    }
+  }
 }
 
